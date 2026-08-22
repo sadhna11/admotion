@@ -1,0 +1,107 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+body {
+  font-family: 'Poppins';
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* Base Mobile Styles */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Prevent overflow on mobile */
+html, body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+/* Mobile First Responsive Adjustments */
+/* Extra Small Screens (320px - 480px) */
+@media (max-width: 480px) {
+  body {
+    font-size: 14px;
+  }
+  
+  img, .container, section {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+  
+  /* Ensure large elements don't overflow */
+  [class*="text-"], h1, h2, h3, h4, h5, h6 {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+}
+
+/* Small Screens (481px - 640px) */
+@media (max-width: 640px) {
+  img, .container, section {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+}
+
+/* Medium Screens (641px - 768px) */
+@media (max-width: 768px) {
+  img, .container, section {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+}
+
+/* Large Screens and Up (1024px+) - Already handles well */
+@media (min-width: 1024px) {
+  body {
+    font-size: 16px;
+  }
+}
+
+@theme {
+  /* AdMotion Custom Animations */
+  --animate-pulse-slow: pulse 10s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-pulse-delayed: pulse 10s cubic-bezier(0.4, 0, 0.6, 1) infinite 2s;
+  --animate-wave-flow: wave-flow 15s linear infinite;
+  --animate-wave-flow-delayed: wave-flow 15s linear infinite -7.5s;
+  --animate-bounce-horizontal: bounce-horizontal 1.5s ease-in-out infinite;
+  --animate-float-wave: float-wave 8s ease-in-out infinite;
+  --animate-drift-slow: drift-slow 12s ease-in-out infinite;
+  --animate-pulse-glow: pulse-glow 6s ease-in-out infinite;
+
+  /* AdMotion Custom Keyframes */
+  @keyframes wave-flow {
+    0% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(10vw, -5vh) scale(1.05) rotate(5deg); }
+    66% { transform: translate(-5vw, 10vh) scale(0.95) rotate(-5deg); }
+    100% { transform: translate(0, 0) scale(1); }
+  }
+
+  @keyframes bounce-horizontal {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(5px); }
+  }
+
+  @keyframes float-wave {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+
+  @keyframes drift-slow {
+    0% { transform: translateX(0) translateY(0); }
+    25% { transform: translateX(30px) translateY(-30px); }
+    50% { transform: translateX(0) translateY(-20px); }
+    75% { transform: translateX(-30px) translateY(-10px); }
+    100% { transform: translateX(0) translateY(0); }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 0.6; transform: scale(1); }
+    50% { opacity: 0.9; transform: scale(1.05); }
+  }
+}
